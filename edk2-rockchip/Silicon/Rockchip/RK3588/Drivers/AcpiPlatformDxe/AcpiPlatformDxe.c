@@ -20,6 +20,7 @@
 #include <Library/DebugLib.h>
 #include <Library/DevicePathLib.h>
 #include <Library/MemoryAllocationLib.h>
+#include <Library/PcdLib.h>
 #include <Library/UefiBootServicesTableLib.h>
 #include <Library/UefiLib.h>
 #include <AcpiTables.h>
@@ -152,6 +153,33 @@ AcpiDsdtFixupStatus (
   }
 }
 
+//
+// The NPU SSDT (AcpiTables/Npu.asl, OEM table ID "RKNPU") is installed only
+// when the board supports the NPU option (PcdAcpiNpuSupported) and it is
+// enabled in setup (PcdAcpiNpu); RK3588Dxe powers the NPU under the same
+// condition.
+//
+#define NPU_SSDT_OEM_TABLE_ID  SIGNATURE_64 ('R', 'K', 'N', 'P', 'U', ' ', ' ', ' ')
+
+STATIC
+BOOLEAN
+EFIAPI
+AcpiTableCheck (
+  IN EFI_ACPI_DESCRIPTION_HEADER  *AcpiHeader
+  )
+{
+  if ((AcpiHeader->Signature == EFI_ACPI_6_3_SECONDARY_SYSTEM_DESCRIPTION_TABLE_SIGNATURE) &&
+      (AcpiHeader->OemTableId == NPU_SSDT_OEM_TABLE_ID))
+  {
+    if (!FixedPcdGetBool (PcdAcpiNpuSupported) || (PcdGet8 (PcdAcpiNpu) == 0)) {
+      DEBUG ((DEBUG_INFO, "AcpiPlatform: NPU disabled or unsupported, not installing its SSDT\n"));
+      return FALSE;
+    }
+  }
+
+  return TRUE;
+}
+
 STATIC
 VOID
 EFIAPI
@@ -175,7 +203,7 @@ NotifyEndOfDxeEvent (
     return;
   }
 
-  Status = LocateAndInstallAcpiFromFvConditional (&mAcpiTableFile, NULL);
+  Status = LocateAndInstallAcpiFromFvConditional (&mAcpiTableFile, AcpiTableCheck);
   if (EFI_ERROR (Status)) {
     DEBUG ((
       DEBUG_WARN,

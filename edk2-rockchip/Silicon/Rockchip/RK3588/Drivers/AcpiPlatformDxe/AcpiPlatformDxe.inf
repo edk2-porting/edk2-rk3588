@@ -33,6 +33,7 @@
   DebugLib
   DevicePathLib
   MemoryAllocationLib
+  PcdLib
   UefiBootServicesTableLib
   UefiLib
   UefiDriverEntryPoint
@@ -58,6 +59,10 @@
   gRK3588TokenSpaceGuid.PcdPcie30PhyMode
   gRK3588TokenSpaceGuid.PcdPcieEcamCompliantSegmentsMask
   gRockchipTokenSpaceGuid.PcdRkSdmmcBaseAddress
+  gRK3588TokenSpaceGuid.PcdAcpiNpu
+
+[FixedPcd]
+  gRK3588TokenSpaceGuid.PcdAcpiNpuSupported
 
 [Depex]
   gRockchipPlatformConfigAppliedProtocolGuid AND

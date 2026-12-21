@@ -40,6 +40,7 @@
 #include "UsbDpPhy.h"
 #include "DebugSerialPort.h"
 #include "Display.h"
+#include "Npu.h"
 
 extern UINT8  RK3588DxeHiiBin[];
 extern UINT8  RK3588DxeStrings[];
@@ -199,6 +200,7 @@ SetupVariables (
   SetupUsbDpPhyVariables ();
   SetupDebugSerialPortVariables ();
   SetupDisplayVariables ();
+  SetupNpuVariables ();
 
   return EFI_SUCCESS;
 }
@@ -426,6 +428,13 @@ RK3588NotifyReadyToBoot (
   DEBUG ((DEBUG_INFO, "%a: called. Configure CPU voltages once.\n", __FUNCTION__));
 
   ApplyCpuVoltageVariables ();
+
+  //
+  // The NPU, only if the board supports it, it is enabled in setup and the
+  // OS gets ACPI (Npu.c checks all three). After the CPU voltages, for the
+  // same reason: setup stays reachable if a board cannot take it.
+  //
+  NpuPowerOn ();
 
   gBS->CloseEvent (Event);
 }

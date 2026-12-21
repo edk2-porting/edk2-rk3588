@@ -70,6 +70,7 @@
   DEFINE SCMI_CLK_CPUL                = 0x0
   DEFINE SCMI_CLK_CPUB01              = 0x2
   DEFINE SCMI_CLK_CPUB23              = 0x3
+  DEFINE SCMI_CLK_NPU                 = 0x6
 
   #
   # Default peripheral support flags
@@ -315,6 +316,12 @@
   gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault|$(HDMI_SIGNALING_MODE_AUTO)
 
   #
+  # NPU for an ACPI OS (setup option "NPU (experimental)")
+  #
+  gRK3588TokenSpaceGuid.PcdAcpiNpuSupported|FALSE
+  gRK3588TokenSpaceGuid.PcdAcpiNpuDefault|0
+
+  #
   # Network support flags and default values
   #
   gRockchipTokenSpaceGuid.PcdNetworkStackEnabledDefault|TRUE
@@ -402,6 +409,11 @@
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutput|L"DisplayDuplicateOutput"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutputDefault
   gRK3588TokenSpaceGuid.PcdDisplayRotation|L"DisplayRotation"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdDisplayRotationDefault
   gRK3588TokenSpaceGuid.PcdHdmiSignalingMode|L"HdmiSignalingMode"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault
+
+  #
+  # NPU
+  #
+  gRK3588TokenSpaceGuid.PcdAcpiNpu|L"AcpiNpu"|gRK3588DxeFormSetGuid|0x0|gRK3588TokenSpaceGuid.PcdAcpiNpuDefault
 
 ################################################################################
 #

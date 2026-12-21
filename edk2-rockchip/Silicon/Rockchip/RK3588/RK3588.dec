@@ -97,6 +97,18 @@
   gRK3588TokenSpaceGuid.PcdDisplayRotationDefault|0|UINT16|0x00010807
   gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault|0|UINT8|0x00010808
 
+  #
+  # NPU (RKNN) for an ACPI OS, see Drivers/RK3588Dxe/Npu.c and
+  # AcpiTables/Npu.asl. A board that sets PcdAcpiNpuSupported, and lists its
+  # vdd_npu_s0 RK860x regulator in PcdRk860xRegulator* with the tag
+  # SCMI_CLK_NPU, gets the "NPU (experimental)" setup option (PcdAcpiNpu,
+  # default PcdAcpiNpuDefault). When it is enabled and the OS gets ACPI,
+  # RK3588Dxe powers the NPU at ReadyToBoot and AcpiPlatformDxe installs the
+  # SSDT with OEM table ID "RKNPU". Otherwise neither happens.
+  #
+  gRK3588TokenSpaceGuid.PcdAcpiNpuSupported|FALSE|BOOLEAN|0x00010903
+  gRK3588TokenSpaceGuid.PcdAcpiNpuDefault|0|UINT8|0x00010904
+
 [PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
   gRK3588TokenSpaceGuid.PcdCPULClusterClockPreset|0|UINT32|0x00000001
   gRK3588TokenSpaceGuid.PcdCPULClusterClockCustom|0|UINT32|0x00000002
@@ -169,6 +181,8 @@
   gRK3588TokenSpaceGuid.PcdDisplayDuplicateOutput|FALSE|BOOLEAN|0x00000806
   gRK3588TokenSpaceGuid.PcdDisplayRotation|0|UINT16|0x00000807
   gRK3588TokenSpaceGuid.PcdHdmiSignalingMode|0|UINT8|0x00000808
+
+  gRK3588TokenSpaceGuid.PcdAcpiNpu|0|UINT8|0x00000901
 
 [PcdsDynamicEx]
   gRK3588TokenSpaceGuid.PcdPcieEcamCompliantSegmentsMask|0|UINT32|0x20000001
