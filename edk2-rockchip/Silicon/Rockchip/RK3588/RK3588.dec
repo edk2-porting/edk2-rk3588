@@ -72,6 +72,13 @@
   gRK3588TokenSpaceGuid.PcdI2S0Supported|FALSE|BOOLEAN|0x00010701
   gRK3588TokenSpaceGuid.PcdI2S1Supported|FALSE|BOOLEAN|0x00010702
 
+  #
+  # Leave PD_GPU on and the Mali-G610 clocked at ReadyToBoot (RK3588Dxe
+  # Gpu.c), for an ACPI OS GPU driver. A board that includes
+  # AcpiTables/Gpu.asl in its DSDT must set this.
+  #
+  gRK3588TokenSpaceGuid.PcdGpuPowerOnAtBoot|FALSE|BOOLEAN|0x00010901
+
   gRK3588TokenSpaceGuid.PcdDisplayConnectors|{ 0x0 }|UINT32[]|0x00010801 {
     <Packages>
       Silicon/Rockchip/RockchipPkg.dec
