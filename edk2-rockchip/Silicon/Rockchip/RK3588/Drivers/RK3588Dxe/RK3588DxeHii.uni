@@ -247,6 +247,10 @@
 #string STR_ACPI_PCIE_ECAM_COMPAT_MODE_NXPMX6              #language en-US "NXPMX6"
 #string STR_ACPI_PCIE_ECAM_COMPAT_MODE_GRAVITON            #language en-US "AMAZON GRAVITON"
 
+#string STR_ACPI_NPU_PROMPT                                #language en-US "NPU (experimental)"
+#string STR_ACPI_NPU_HELP                                  #language en-US "Disabled - the NPU stays powered off and is not described to the OS.\n\n"
+                                                                           "Enabled - at boot, the firmware sets vdd_npu_s0 to 800 mV, powers the three NPU cores, sets the NPU clock to at most 800 MHz and describes the NPU in an ACPI SSDT (_HID RKCP3588). Only in ACPI mode; a device tree OS is not affected."
+
 #string STR_CONFIG_TABLE_FDT_SUBTITLE                      #language en-US "Device Tree Configuration"
 
 #string STR_FDT_COMPAT_MODE_PROMPT                         #language en-US "Compatibility Mode"

@@ -26,6 +26,7 @@
   UsbDpPhy.c
   DebugSerialPort.c
   Display.c
+  Npu.c
 
 [Packages]
   ArmPkg/ArmPkg.dec
@@ -54,6 +55,7 @@
   HiiLib
   PcdLib
   RockchipPlatformLib
+  TimerLib
 
 [Protocols]
   gEfiVariableWriteArchProtocolGuid               ## CONSUMES
@@ -142,6 +144,10 @@
   gRK3588TokenSpaceGuid.PcdDisplayRotation
   gRK3588TokenSpaceGuid.PcdHdmiSignalingModeDefault
   gRK3588TokenSpaceGuid.PcdHdmiSignalingMode
+
+  gRK3588TokenSpaceGuid.PcdAcpiNpuSupported
+  gRK3588TokenSpaceGuid.PcdAcpiNpuDefault
+  gRK3588TokenSpaceGuid.PcdAcpiNpu
 
 [Guids]
   gRK3588DxeFormSetGuid
